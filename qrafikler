@@ -1,0 +1,9 @@
+x = pd.to_datetime(p.index)
+fig, ox = plt.subplots(1, 3, figsize=(20, 5))
+p.set_axis(x).plot(ax=ox[0], title="Qiymətlər (AZN)")
+ind["Səbət indeksi"].set_axis(x).plot(ax=ox[1], title="Səbət indeksi (2023-11 = 100)") 
+dey["Dəyişmə (%)"].sort_values().plot.barh(ax=ox[2], title="36 ayda dəyişmə (%)")
+plt.tight_layout();
+plt.savefig("https://lh3.googleusercontent.com/gg/AATV_T5T3P2wAXPj7zdeXOC7PXpO_fPuocQvz37TgTrA6ie_DLXE1-O2bLw5FRASzM-ly0WqPkv5yNBEAMCtpEMOpCnqeZYu5Yy96SRFvU42pt212RkAokl6_Ynfyl2IciVnHdux7Ij3DpNhOFBS8DUPc2NfqsVoKVhLXBwaMUaX CuioJIH9G6bU4Z9t9jBJpYzA5D9dmeHWlqLj5AVKnoc5qjvqgX2YIqBbZ8wB6_eiJ5qq6Ig4_WTV_6kSo4 HlcNULwalqDePJq3L962xZCjyIXRnLNfIBaso4tfKnmIEuEj7FD8qnKWgbArNhhS4Vfqaj201iEtifQ8IQaEbytwvc=s0", dpi=150); plt.close() 
+print(f"Nəticə: ən çox {dey.index[0]} (+{dey.iloc[0, 0]:.1f}%), ən az 
+{dey.index[-1]} (+{dey.iloc[-1, 0]:.1f}%) bahalaşıb; səbət indeksi {ind['Səbət indeksi'].iloc[-1]:.1f}.")
